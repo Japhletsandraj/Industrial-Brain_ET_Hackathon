@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Operational Memory | Industrial Brain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#4d8eff",
+                    "on-secondary-fixed": "#002113",
+                    "primary-fixed": "#d8e2ff",
+                    "background": "#0c1322",
+                    "on-primary-fixed-variant": "#004395",
+                    "inverse-on-surface": "#293040",
+                    "surface": "#0c1322",
+                    "surface-container-lowest": "#070e1d",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-variant": "#2e3545",
+                    "tertiary-fixed": "#ffddb8",
+                    "secondary-fixed": "#6ffbbe",
+                    "error": "#ffb4ab",
+                    "on-tertiary-container": "#3e2400",
+                    "on-primary": "#002e6a",
+                    "on-primary-container": "#00285d",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-container": "#00311f",
+                    "secondary-container": "#00a572",
+                    "surface-bright": "#323949",
+                    "on-secondary": "#003824",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-tertiary": "#472a00",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#2a1700",
+                    "error-container": "#93000a",
+                    "outline-variant": "#424754",
+                    "primary": "#adc6ff",
+                    "surface-container-high": "#232a3a",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#005ac2",
+                    "tertiary-container": "#ca8100",
+                    "secondary": "#4edea3",
+                    "on-primary-fixed": "#001a42",
+                    "surface-tint": "#adc6ff",
+                    "on-surface-variant": "#c2c6d6",
+                    "primary-fixed-dim": "#adc6ff",
+                    "inverse-surface": "#dce2f7",
+                    "on-background": "#dce2f7",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-dim": "#0c1322",
+                    "surface-container-low": "#141b2b",
+                    "surface-container-highest": "#2e3545",
+                    "on-surface": "#dce2f7",
+                    "surface-container": "#191f2f",
+                    "tertiary": "#ffb95f",
+                    "outline": "#8c909f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "xs": "4px",
+                    "margin": "24px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "code-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "code-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #0c1322;
+        color: #dce2f7;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+      }
+      .glass-effect {
+        background: rgba(17, 24, 39, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #2e3545;
+        border-radius: 10px;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .status-pulse {
+        animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      @keyframes pulse-ring {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .5; }
+      }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin py-sm z-50">
+<div class="flex items-center gap-xl">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">Industrial Brain</span>
+<nav class="hidden md:flex gap-lg">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Observe</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Understand</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Reason</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Recommend</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Explain</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-1.5 text-body-md focus:outline-none focus:ring-2 focus:ring-primary w-64" placeholder="Search systems..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior industrial systems engineer in a clean, modern studio setting with soft cyan backlighting. The aesthetic is high-end corporate tech, featuring sharp focus and a neutral, confident expression. Colors are muted blues and charcoals to match the enterprise design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDet0SXBr0VmsfipsyOJabyHmSGYaucNSbBdFWFL87jsqRFFo2Xan9jDBrtlZjDlkaKQdZ7S0_HHPz5VN0kOm_27mXdKlBK6iDbn6ZXX9YXeo3Spfs9_mtxLdvdxTVHW1iKnh8N1ea5YMBqF5ynRQauJTZ0Co8epzAE2ppa9ZH7eobxvWf4l_Bv3ArIdUXxvcrbU7bIQ0mzkFy9XKNuznXQiNIKbO4nOfGAP08h9pkQoGQ-JfU0ALVid4K07aQIOCXGMbs1WHFGjGY"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed md:static left-0 top-0 h-full w-60 flex flex-col p-md z-40 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant">
+<div class="flex items-center gap-sm mb-xl px-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">precision_manufacturing</span>
+<div>
+<h2 class="text-on-surface font-black text-headline-sm leading-none">Industrial AI</h2>
+<p class="text-on-surface-variant text-label-md">Command Center</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 rounded-lg font-medium text-body-md" href="#">
+<span class="material-symbols-outlined">dashboard</span> Mission Control
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 rounded-lg font-medium text-body-md" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span> Equipment Intelligence
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-bold text-body-md scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">database</span> Operational Memory
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 rounded-lg font-medium text-body-md" href="#">
+<span class="material-symbols-outlined">hub</span> Knowledge Graph
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 rounded-lg font-medium text-body-md" href="#">
+<span class="material-symbols-outlined">build</span> Maintenance
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 rounded-lg font-medium text-body-md" href="#">
+<span class="material-symbols-outlined">security</span> Compliance Sentinel
+                </a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-md space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg text-body-md" href="#">
+<span class="material-symbols-outlined">help</span> Support
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg text-body-md" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Logs
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col bg-surface overflow-hidden">
+<!-- Context Header / Global Search -->
+<div class="p-lg bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md max-w-7xl mx-auto">
+<div class="flex-1 max-w-2xl relative">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[18px]">psychology</span>
+<span class="text-label-md text-primary font-bold tracking-wider">SEMANTIC RETRIEVAL ENGINE</span>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-xl pl-12 pr-32 py-4 text-body-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-lg transition-all" placeholder="Search operational memory for documents, blueprints, or logs..." type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-3 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-high">
+<span class="text-label-md font-bold text-on-surface-variant">AI REASONING</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-8 h-4 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<div class="flex items-center justify-end gap-2 text-secondary">
+<span class="material-symbols-outlined text-[16px] status-pulse">sync</span>
+<span class="text-label-md font-bold">INDEXING IN PROGRESS</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Processing 450 documents (OCR + Semantic Embedding)</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-3 rounded-lg font-bold flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">upload</span> UPLOAD ASSETS
+                        </button>
+</div>
+</div>
+</div>
+<!-- Dashboard Body -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Sidebar: Asset Explorer -->
+<div class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col">
+<div class="p-md border-b border-outline-variant bg-surface-container">
+<h3 class="text-label-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">folder_open</span> ASSET EXPLORER
+                        </h3>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-sm">
+<div class="space-y-4">
+<div>
+<p class="text-[10px] font-black text-on-surface-variant px-2 mb-1 tracking-widest">DEPARTMENTS</p>
+<div class="space-y-1">
+<button class="w-full flex items-center justify-between px-2 py-1.5 text-body-md text-on-surface hover:bg-surface-container rounded-lg">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-secondary">folder</span> Maintenance</span>
+<span class="text-xs text-on-surface-variant">124</span>
+</button>
+<button class="w-full flex items-center justify-between px-2 py-1.5 text-body-md text-on-surface hover:bg-surface-container rounded-lg">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">folder</span> Compliance</span>
+<span class="text-xs text-on-surface-variant">89</span>
+</button>
+<button class="w-full flex items-center justify-between px-2 py-1.5 text-body-md text-on-surface hover:bg-surface-container rounded-lg">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-tertiary">folder</span> Engineering</span>
+<span class="text-xs text-on-surface-variant">342</span>
+</button>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-black text-on-surface-variant px-2 mb-1 tracking-widest">ASSET TYPES</p>
+<div class="space-y-1">
+<button class="w-full flex items-center gap-2 px-2 py-1.5 text-body-md text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">description</span> Blueprints
+                                    </button>
+<button class="w-full flex items-center gap-2 px-2 py-1.5 text-body-md text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">rule</span> SOP Manuals
+                                    </button>
+<button class="w-full flex items-center gap-2 px-2 py-1.5 text-body-md text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">article</span> Lab Reports
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Content: Document Grid -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-xl bg-surface">
+<div class="max-w-6xl mx-auto">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="text-headline-md font-headline-md text-on-surface">Recent Intelligence Assets</h2>
+<div class="flex items-center gap-sm">
+<button class="p-2 bg-surface-container-high rounded text-primary"><span class="material-symbols-outlined">grid_view</span></button>
+<button class="p-2 hover:bg-surface-container rounded text-on-surface-variant"><span class="material-symbols-outlined">view_list</span></button>
+</div>
+</div>
+<!-- Bento Grid of Documents -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Document Card 1 -->
+<div class="glass-effect rounded-xl p-md flex flex-col group cursor-pointer hover:border-primary transition-all">
+<div class="flex items-start justify-between mb-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface">Pump-B42_Maintenance_SOP_v4.pdf</h4>
+<p class="text-label-md text-on-surface-variant">Last modified: 2h ago • 4.2 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">more_vert</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-sm mb-md border border-outline-variant">
+<p class="text-label-md font-bold text-secondary mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span> AI SUMMARY
+                                    </p>
+<p class="text-body-md text-on-surface-variant italic leading-relaxed">
+                                        Detailed breakdown of lubrication cycles for Stage 2 centrifugal pumps. Highlights a critical pressure variance threshold at 450 PSI previously unindexed.
+                                    </p>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span class="text-label-md font-bold">24 Connections</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span class="text-label-md font-bold">142</span>
+</div>
+</div>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-primary text-[8px] flex items-center justify-center font-bold">JD</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-secondary text-[8px] flex items-center justify-center font-bold">AL</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-tertiary text-[8px] flex items-center justify-center font-bold">+4</div>
+</div>
+</div>
+</div>
+<!-- Document Card 2 -->
+<div class="glass-effect rounded-xl p-md flex flex-col group cursor-pointer hover:border-primary transition-all">
+<div class="flex items-start justify-between mb-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface">Turbine-Unit-G1_Blueprint_Final.dwg</h4>
+<p class="text-label-md text-on-surface-variant">Last modified: Oct 12 • 28.5 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">more_vert</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-sm mb-md border border-outline-variant">
+<p class="text-label-md font-bold text-secondary mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span> AI SUMMARY
+                                    </p>
+<p class="text-body-md text-on-surface-variant italic leading-relaxed">
+                                        Vectorized schematics for General Electric Unit G1. Contains 12 embedded sensor maps and electrical load distribution diagrams for the main housing.
+                                    </p>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span class="text-label-md font-bold">58 Connections</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span class="text-label-md font-bold">2.1k</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-error/10 text-error text-[10px] font-bold">SENSITIVE</span>
+</div>
+</div>
+<!-- Document Card 3 -->
+<div class="glass-effect rounded-xl p-md flex flex-col group cursor-pointer hover:border-primary transition-all">
+<div class="flex items-start justify-between mb-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tertiary/10 rounded-lg flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">article</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface">Q3_Facility_Incident_Log.csv</h4>
+<p class="text-label-md text-on-surface-variant">Last modified: Yesterday • 112 KB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">more_vert</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-sm mb-md border border-outline-variant">
+<p class="text-label-md font-bold text-secondary mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span> AI SUMMARY
+                                    </p>
+<p class="text-body-md text-on-surface-variant italic leading-relaxed">
+                                        Aggregated log of minor safety bypasses and system downtime. AI identifies a 15% correlation between shift changes and pressure spikes.
+                                    </p>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span class="text-label-md font-bold">12 Connections</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold">INTERNAL</span>
+</div>
+</div>
+<!-- Document Card 4 -->
+<div class="glass-effect rounded-xl p-md flex flex-col group cursor-pointer hover:border-primary transition-all border-dashed border-2 border-outline-variant/50 flex items-center justify-center min-h-[180px]">
+<span class="material-symbols-outlined text-on-surface-variant text-[48px] mb-2">upload_file</span>
+<p class="text-body-md font-bold text-on-surface-variant">Drop more assets to index</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Document Preview Panel -->
+<div class="w-80 bg-surface-container-low border-l border-outline-variant flex flex-col">
+<div class="p-md border-b border-outline-variant bg-surface-container flex items-center justify-between">
+<h3 class="text-label-md font-bold text-on-surface">DOCUMENT PREVIEW</h3>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-md">
+<div class="mb-lg">
+<div class="aspect-video bg-surface-container-highest rounded-lg mb-md flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-on-surface-variant/30">picture_as_pdf</span>
+</div>
+<h4 class="text-headline-sm font-bold text-on-surface mb-xs">Pump-B42_Maintenance_SOP</h4>
+<p class="text-body-md text-on-surface-variant mb-md">Centrifugal Pump Operation Manual</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container px-2 py-1 rounded text-[10px] font-bold text-primary">#pumps</span>
+<span class="bg-surface-container px-2 py-1 rounded text-[10px] font-bold text-primary">#maintenance</span>
+<span class="bg-surface-container px-2 py-1 rounded text-[10px] font-bold text-primary">#sector-7</span>
+</div>
+</div>
+<div class="space-y-md">
+<div class="p-sm rounded-lg bg-surface-container-highest/30 border border-outline-variant">
+<h5 class="text-label-md font-black text-on-surface mb-2 tracking-widest uppercase">AI Citations</h5>
+<div class="space-y-sm">
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5">format_quote</span>
+<p class="text-body-md text-on-surface-variant">Used to generate <span class="text-primary hover:underline cursor-pointer">"Maintenance Strategy 2024"</span> (Section 4.2)</p>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5">format_quote</span>
+<p class="text-body-md text-on-surface-variant">Source for <span class="text-primary hover:underline cursor-pointer">"Safety Alert: Thermal Variance"</span> recommending shutdown.</p>
+</div>
+</div>
+</div>
+<div>
+<h5 class="text-label-md font-black text-on-surface mb-2 tracking-widest uppercase">Relationship Mapping</h5>
+<div class="relative h-40 bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden">
+<!-- Simplified SVG Map -->
+<svg class="w-full h-full opacity-60" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="#adc6ff" r="4"></circle>
+<line stroke="#424754" stroke-width="0.5" x1="50" x2="20" y1="50" y2="20"></line>
+<line stroke="#424754" stroke-width="0.5" x1="50" x2="80" y1="50" y2="30"></line>
+<line stroke="#424754" stroke-width="0.5" x1="50" x2="40" y1="50" y2="80"></line>
+<line stroke="#424754" stroke-width="0.5" x1="50" x2="70" y1="50" y2="70"></line>
+<circle cx="20" cy="20" fill="#4edea3" r="2"></circle>
+<circle cx="80" cy="30" fill="#4edea3" r="2"></circle>
+<circle cx="40" cy="80" fill="#4edea3" r="2"></circle>
+<circle cx="70" cy="70" fill="#ffb95f" r="2"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<span class="bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant text-[10px] font-bold">24 Related Assets</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant flex gap-sm">
+<button class="flex-1 bg-surface-container-high border border-outline-variant text-on-surface py-2 rounded font-bold text-body-md hover:bg-surface-container-highest">Open Full</button>
+<button class="p-2 bg-primary text-on-primary rounded"><span class="material-symbols-outlined">download</span></button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="fixed bottom-0 left-0 w-full flex justify-between items-center px-margin py-xs z-50 bg-surface-container-lowest/90 backdrop-blur-md border-t border-outline-variant">
+<div class="flex items-center gap-lg">
+<span class="text-code-sm font-code-sm text-on-surface-variant">AI-Powered Industrial Knowledge Intelligence Platform | AI Status: Operational</span>
+</div>
+<div class="flex items-center gap-xl">
+<a class="text-code-sm font-code-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">System Health</a>
+<a class="text-code-sm font-code-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Connectivity</a>
+<span class="text-code-sm font-code-sm text-secondary font-bold">Latency: 24ms</span>
+</div>
+</footer>
+<!-- Interactive Layer Logic -->
+<script>
+        // Simple Micro-interactions for the document cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Search bar focus effects
+        const mainSearch = document.querySelector('input[placeholder*="Search operational memory"]');
+        mainSearch.addEventListener('focus', () => {
+            mainSearch.parentElement.classList.add('scale-[1.01]');
+        });
+        mainSearch.addEventListener('blur', () => {
+            mainSearch.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

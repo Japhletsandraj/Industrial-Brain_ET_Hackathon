@@ -1,0 +1,44 @@
+# Environment and secrets
+.env
+.env.*
+*.env
+*.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Generated/local data
+backend/backend/kg_store.json
+backend/backend/vector_store.json
+
+# Unnecessary markdown files
+*.md
+!README.md
+!frontend/README.md

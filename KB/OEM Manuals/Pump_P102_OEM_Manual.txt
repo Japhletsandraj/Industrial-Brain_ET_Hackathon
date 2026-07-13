@@ -1,0 +1,9 @@
+OEM Operation Manual for Kirloskar DB 32/13 Centrifugal Pump (Pump P-102).
+Critical Specifications:
+- Design Flow Rate: 120 cubic meters per hour.
+- Rated Speed: 1450 RPM. Motor Rating: 45 kW.
+- Maximum Working Pressure: 10 bar.
+- Vibration Alarm Limit: 4.5 mm/s RMS (Velocity).
+- Vibration Shutdown Trip Limit: 6.0 mm/s RMS.
+- Bearing Lubrication: Lithium soap grease (Type NLGI-2). Repack every 2000 operating hours or 6 months.
+- Bearing Radial Clearance Limit: 0.08 mm. Exceeding this limit causes excessive shaft runout and seal wear.

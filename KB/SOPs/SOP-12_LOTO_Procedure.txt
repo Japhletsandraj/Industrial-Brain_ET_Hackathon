@@ -1,0 +1,9 @@
+Standard Operating Procedure SOP-12: Lockout-Tagout (LOTO) and Energy Isolation.
+Revision: 2026. Step-by-step checklist:
+1. Identify all energy sources. Check drawings P-102-PID.
+2. Notify operations. Obtain signed permit-to-work.
+3. Shut down pump P-102 using local control panel stop push-button.
+4. Switch off breaker BKR-102 at MCC panel room-B. Lock and tag.
+5. Close inlet suction valve V-102 and discharge valve V-103. Apply wheel lock chains.
+6. Release pressure via bleed valve V-104.
+7. Attempt local restart to verify zero energy. Ensure lockout key is with the lead technician.

@@ -1,0 +1,5 @@
+Standard Operating Procedure SOP-09: Rotating Machinery Coupling Guarding.
+Revision: 2025. Standard for guard installation on motor-pump couplings. 1. Coupling guard must be manufactured from carbon steel or non-sparking aluminum.
+2. Radial clearance between coupling and guard must be minimum 25 mm.
+3. Bolts must be torqued to 35 Nm. No loose guard plates are permitted during operation.
+4. This SOP directly aligns with Section 21 of the Factory Act (1948) to guarantee operator safety.

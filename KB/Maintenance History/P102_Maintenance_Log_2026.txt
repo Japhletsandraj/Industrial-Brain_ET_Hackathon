@@ -1,0 +1,5 @@
+Maintenance Log: Centrifugal Pump P-102.
+- 2026-01-15: Mechanical seal replaced due to leakage (WO-2026-001).
+- 2026-03-12: Bearing grease replenished. Used shell gadus NLGI-2. Checked coupling alignment. Radial offset was 0.02 mm (WO-2026-004).
+- 2026-05-18: Visual inspection of coupling guard. Found structural bolt secure (WO-2026-007).
+- Current condition: Normal operating temperature is 68C. Current vibration telemetry is 5.2 mm/s RMS (Warning range).

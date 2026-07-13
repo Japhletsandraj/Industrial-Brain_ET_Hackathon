@@ -1,0 +1,2 @@
+OISD-STD-115 Section 5: Lockout-Tagout (LOTO) and Energy Isolation.
+Safety requirements for hydrocarbon processing plants. Before any maintenance work begins, all sources of hazardous energy (electrical breakers, high-pressure steam, hazardous chemicals, hydraulic fluid) must be isolated and locked out. Each team member must apply their personal padlock and tag to the main breaker. Lockout keys must remain in possession of the worker. Verification of zero energy state is mandatory before permit release.
