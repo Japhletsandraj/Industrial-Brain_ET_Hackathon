@@ -1,129 +1,146 @@
-# Industrial Brain: Unified Asset and Operations AI Brain
+# Industrial Brain
+## AI Co-Pilot for Industrial Safety, Reliability, and Knowledge Intelligence
 
-Industrial Brain is an AI-powered Knowledge Intelligence platform designed for asset-heavy industries. It ingests heterogeneous documents (scanned manuals, P&IDs, work orders, SOPs, and regulations) and makes their collective intelligence queryable, actionable, and visually linked through an interactive Knowledge Graph.
+Submission for the AI ET Hackathon by Economics Times.
 
----
-
-## What This Project Does
-- Auto-ingests documents from `KB/` and indexes them for cross-document search.
-- Builds a local RAG-style retrieval engine for manuals, SOPs, and regulatory references.
-- Exposes a FastAPI backend with a Diagnostic Terminal, RCA workflows, and work order logging.
-- Serves a React + Vite frontend dashboard with knowledge search, AI task flow, and graph exploration.
-- Supports Docker-backed Postgres, Qdrant, and Neo4j for the full service stack.
+Industrial Brain is an AI-powered operations intelligence platform for asset-heavy industries. It transforms siloed engineering documents, maintenance logs, SOPs, OEM manuals, and regulatory references into a searchable, explainable, and actionable knowledge system that helps plant teams respond faster, work safer, and make better decisions.
 
 ---
 
-## Project Folder Structure
+## The Problem
+
+Industrial operations depend on vast amounts of technical knowledge spread across multiple systems and formats:
+- OEM manuals and equipment handbooks
+- Maintenance logs and work orders
+- SOPs and safety procedures
+- Regulatory and compliance documents
+- Inspection and incident reports
+
+In most plants, this information is fragmented, difficult to search, and slow to retrieve during downtime events. The result is delayed troubleshooting, inconsistent decisions, and avoidable safety and compliance risks.
+
+---
+
+## Our Solution
+
+Industrial Brain combines retrieval-augmented generation, knowledge graph intelligence, and a human-in-the-loop troubleshooting interface to create a practical AI copilot for plant operations.
+
+It can:
+- Retrieve relevant technical guidance from internal knowledge bases
+- Provide cited answers grounded in maintenance and compliance documents
+- Link assets, manuals, SOPs, and incidents through an interactive knowledge graph
+- Support root cause analysis for equipment issues
+- Highlight safety and LOTO-relevant guidance when needed
+
+---
+
+## Key Features
+
+### 1. Intelligent Knowledge Retrieval
+- Ingests documents from the KB knowledge base
+- Searches across manuals, SOPs, inspections, and regulatory documents
+- Returns responses with evidence-backed references
+
+### 2. Industrial Knowledge Graph
+- Connects assets, documents, work orders, and safety information
+- Makes relationships visible for better operational understanding
+- Supports visual exploration of plant knowledge
+
+### 3. Maintenance and RCA Support
+- Helps teams analyze recurring equipment issues
+- Combines historical maintenance context with technical documentation
+- Supports structured troubleshooting and corrective action workflows
+
+### 4. Safety and Compliance Awareness
+- Surfaces relevant SOP and LOTO guidance
+- Supports regulatory awareness for plant operations
+- Encourages safer and more compliant decision-making
+
+---
+
+## Why This Matters
+
+Industrial Brain is designed to reduce downtime, improve knowledge reuse, and make critical operational intelligence available when it is needed most. It helps organizations move from reactive problem-solving to proactive, evidence-based operations.
+
+This solution is especially valuable for:
+- Manufacturing plants
+- Energy and utilities
+- Oil and gas operations
+- Heavy engineering and infrastructure environments
+
+---
+
+## Tech Stack
+
+- Backend: Python, FastAPI
+- Frontend: React, Vite, TypeScript, Tailwind CSS
+- Search and retrieval: RAG-style document retrieval
+- Knowledge representation: Graph-based reasoning over plant knowledge
+- Storage: SQLite fallback with optional Docker-backed services
+
+---
+
+## Project Structure
 
 ```text
-c:/problem8/
-+-- KB/                       # Knowledge Base Directories
-¦   +-- Regulations/
-¦   +-- SOPs/
-¦   +-- OEM Manuals/
-¦   +-- Maintenance History/
-¦   +-- Inspection Reports/
-¦   +-- Incident Reports/
-¦   +-- Work Orders/
-¦   +-- Equipment Data/
-¦   +-- Engineering Drawings/
-¦   +-- Expert Knowledge/
-+-- backend/                  # FastAPI backend application
-¦   +-- config.py             # Environment configuration
-¦   +-- database.py           # Database engine and SQL models
-¦   +-- rag_engine.py         # Document ingestion and similarity search
-¦   +-- kg_engine.py          # Knowledge graph engine
-¦   +-- main.py               # FastAPI entry point and routes
-¦   +-- seed_data.py          # Seed script for demo data
-¦   +-- requirements.txt      # Python dependencies
-+-- frontend/                 # React UI (Vite + TypeScript)
-¦   +-- src/
-¦   +-- package.json
-¦   +-- vite.config.ts
-¦   +-- tailwind.config.js
-+-- docker-compose.yml        # Docker service definitions
-+-- agent.md                  # Agent prompt definitions
-+-- skillset.md               # Agent capability notes
+backend/        # API, document retrieval, reasoning engine
+frontend/       # Web interface for querying and exploring data
+KB/             # Knowledge base documents and operational content
+design/         # Solution design and product concept assets
+docker-compose.yml  # Optional service orchestration
 ```
 
 ---
 
-## Setup and Run Instructions
+## Quick Start
 
-### 1. Start Docker Backing Services
-If you want the full backend stack, run this from the repository root:
-```bash
-docker compose up -d
-```
-If your environment requires the legacy command:
-```bash
-docker-compose up -d
-```
-
-This starts:
-- `postgres` for SQL storage
-- `qdrant` for vector search
-- `neo4j` for knowledge graph storage
-
-> Docker is optional for development. The backend can still run without Docker in local fallback mode using SQLite and JSON-based vector storage.
-
-### 2. Start the Backend
-From the `backend/` folder:
+### 1. Start the backend
 ```bash
 cd backend
-python -m venv venv
-venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 python seed_data.py
 uvicorn main:app --reload
 ```
-The backend will be available at `http://localhost:8000`.
 
-### 3. Start the Frontend
-From the `frontend/` folder:
+### 2. Start the frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Open the UI at `http://localhost:5173`.
 
-### 4. Verify Full Functionality
-1. Start Docker services if you want the full stack.
-2. Run the backend and verify `http://localhost:8000/health` returns healthy.
-3. Run the frontend and open `http://localhost:5173`.
-4. Use the Diagnostic Terminal, ingest KB documents, and run RCA flows.
-5. If needed, view API docs at `http://localhost:8000/docs`.
+### 3. Open the app
+- Backend API: http://localhost:8000
+- Frontend UI: http://localhost:5173
 
 ---
 
-## What to Do with Docker
-- **Use Docker** when you want the complete stack with Postgres, Qdrant, and Neo4j.
-- **Skip Docker** if you are developing locally and only need the backend/frontend demo path.
-- **Stop Docker services** with:
-```bash
-docker compose down
-```
+## Demo Flow
+
+1. Load operational documents from the KB folder
+2. Ask a plant or maintenance question through the interface
+3. Receive an AI-generated answer grounded in the available documents
+4. Explore related assets and knowledge graph connections
+5. Use the RCA workflow for troubleshooting support
 
 ---
 
-## Local Fallback vs Docker
-| Mode | What Works | Notes |
-|---|---|---|
-| Docker-backed | Full stack with Postgres, Qdrant, Neo4j | Best for complete platform behavior |
-| Local-only | Backend, frontend, chat, RCA, search | Uses SQLite/JSON fallback; good for iteration |
+## Impact
+
+Industrial Brain demonstrates how AI can make industrial knowledge accessible, trustworthy, and actionable. It is a strong example of how generative AI can support safer operations, faster incident response, and more efficient maintenance decision-making.
 
 ---
 
-## Troubleshooting
-- If the frontend cannot reach the backend, ensure the backend is running on `http://localhost:8000`.
-- If the backend fails, confirm your Python virtual environment is active and `backend/requirements.txt` is installed.
-- If search or graph behavior looks limited, either start Docker backing services or wait for document indexing to finish.
+## Future Scope
+
+- Integration with live maintenance and ERP systems
+- Multi-language support for plant teams
+- Advanced anomaly detection and predictive maintenance workflows
+- Expanded compliance and audit reporting features
 
 ---
 
-## Resume-ready Project Summary
-* Built an Industrial Brain platform using React, Vite, FastAPI, Postgres, Qdrant, and Neo4j.
-* Created a document ingestion pipeline for manuals, SOPs, and maintenance records.
-* Added a knowledge graph and diagnostic AI terminal with an RCA workflow.
-* Supported Docker-backed services while preserving a local fallback execution path.
+## Summary
+
+Industrial Brain brings together AI, industrial knowledge, and operations context to create a practical digital copilot for modern plants. It is built to be explainable, useful in real-world operations, and ready for further scaling in enterprise environments.
